@@ -400,21 +400,17 @@ async def get_findings_by_log_id(log_id: str):
 
 # ==================== MCP Controller ====================
 
-mcp_router = APIRouter(prefix="/api/mcp")
 
 
-@mcp_router.get("/info")
 async def mcp_info():
     return {"name": "WaLiAPI MCP Server", "version": "1.0.0", "transport": "sse",
             "tools": ["ask_knowledge_base", "search_knowledge_base", "list_knowledge_bases"]}
 
 
-@mcp_router.post("/tools/list")
 async def mcp_list_tools():
     return get_container().mcp_service.list_tools()
 
 
-@mcp_router.post("/tools/call")
 async def mcp_call_tool(body: dict):
     tool_name = body.get("name")
     arguments = body.get("arguments") or {}
